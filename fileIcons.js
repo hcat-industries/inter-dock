@@ -137,11 +137,6 @@ const DockExtraIcon = GObject.registerClass({
         return false;
     }
 
-    destroy() {
-        this._menu?.destroy();
-        this._menu = null;
-        super.destroy();
-    }
 });
 
 /**
@@ -188,7 +183,6 @@ class DockFileIcon extends DockExtraIcon {
 
         this.uri = uri;
         this.file = Gio.File.new_for_uri(uri);
-        this._menuManager = new PopupMenu.PopupMenuManager(this);
         this.accessible_name = getFileName(uri);
 
         this._updateIcon();
@@ -240,7 +234,13 @@ class DockFileIcon extends DockExtraIcon {
             Gio.DBusCallFlags.NONE,
             -1,
             null,
-            null);
+            (connection, result) => {
+                try {
+                    connection.call_finish(result);
+                } catch (e) {
+                    logError(e, 'Inter Dock: cannot show file in Files');
+                }
+            });
     }
 
     _unpin() {
