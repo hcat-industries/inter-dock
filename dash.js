@@ -348,6 +348,7 @@ export const DockDash = GObject.registerClass({
             () => this._syncExtras(),
         ]);
         this.connect('icon-size-changed', () => this._syncExtras());
+        this._syncExtras();
     }
 
 
@@ -403,6 +404,7 @@ export const DockDash = GObject.registerClass({
             const icon = new FileIcons.DockFileIcon(uri, this._position);
             const item = this._createExtraItem(icon, FileIcons.getFileName(uri));
             this._extrasBox.add_child(item);
+            item.show(false);
             this._extraItems.push({uri, item, icon});
         }
 
@@ -411,6 +413,7 @@ export const DockDash = GObject.registerClass({
             const icon = new FileIcons.DockWorkspaceIcon(this._position);
             const item = this._createExtraItem(icon, __('Workspaces'));
             this._extrasBox.add_child(item);
+            item.show(false);
             this._workspaceItem = {item, icon};
         }
         this._workspaceItem.item.visible = showWorkspaceIcon;
