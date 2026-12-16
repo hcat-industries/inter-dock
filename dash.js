@@ -30,6 +30,10 @@ import {
     Utils,
 } from './imports.js';
 
+import {Extension} from './dependencies/shell/extensions/extension.js';
+
+const {gettext: __} = Extension;
+
 // module "Dash" did not export DASH_ANIMATION_TIME in old versions
 // so we just define it like it is defined in Dash;
 // taken from https://gitlab.gnome.org/GNOME/gnome-shell/-/blob/main/js/ui/dash.js
@@ -405,7 +409,7 @@ export const DockDash = GObject.registerClass({
         // Workspace icon.
         if (!this._workspaceItem) {
             const icon = new FileIcons.DockWorkspaceIcon(this._position);
-            const item = this._createExtraItem(icon, _('Workspaces'));
+            const item = this._createExtraItem(icon, __('Workspaces'));
             this._extrasBox.add_child(item);
             this._workspaceItem = {item, icon};
         }
