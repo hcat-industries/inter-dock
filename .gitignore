@@ -1,0 +1,4 @@
+schemas/gschemas.compiled
+stylesheet.css
+po/*.mo
+_build/
