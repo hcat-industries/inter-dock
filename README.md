@@ -39,8 +39,7 @@ The workspace icon (`inter-workspace-symbolic`) sits at the end of the dock:
 - Disable it with the `show-workspace-icon` GSettings key.
 
 ### Fork changes
-
-- UUID: `inter-dock@intercomputing.org`, name: **Inter Dock**, schema id: `org.gnome.shell.extensions.inter-dock`.
+name: **Inter Dock**, schema id: `org.gnome.shell.extensions.inter-dock`.
 - Stylesheet compiled to `stylesheet.css` (new rules for `.dock-extras-box` and `.dock-extra-button`).
 
 ### Build and install
